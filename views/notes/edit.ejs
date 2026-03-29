@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Редагувати нотатку</h1>
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <form action="/notes/<%= note.id %>" method="POST">
+    <input type="text" name="title" value="<%= note.title %>" placeholder="Заголовок"><br><br>
+    <textarea name="content" rows="8" cols="40" placeholder="Текст нотатки"><%= note.content %></textarea><br><br>
+    <button type="submit">Зберегти зміни</button>
+  </form>
+
+  <p><a href="/notes">Назад до списку</a></p>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Нова нотатка</h1>
+
+  <% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+  <% } %>
+
+  <form action="/notes" method="POST">
+    <input type="text" name="title" placeholder="Заголовок"><br><br>
+    <textarea name="content" placeholder="Текст нотатки" rows="8" cols="40"></textarea><br><br>
+    <button type="submit">Зберегти</button>
+  </form>
+
+  <p><a href="/notes">Назад до списку</a></p>
+</body>
+</html>

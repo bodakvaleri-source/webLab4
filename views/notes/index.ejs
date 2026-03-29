@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Мої нотатки</h1>
+
+  <p>
+    <a href="/">На головну</a> |
+    <a href="/notes/new">Створити нову нотатку</a> |
+    <a href="/notes/export.csv?search=<%= encodeURIComponent(filters.search) %>&period=<%= filters.period %>&sort=<%= filters.sort %>">Export CSV</a>
+  </p>
+
+  <form action="/notes" method="GET">
+    <div>
+      <label>Search:</label>
+      <input type="text" name="search" value="<%= filters.search %>">
+    </div>
+
+    <div>
+      <label>Period:</label>
+      <select name="period">
+        <option value="all" <%= filters.period === 'all' ? 'selected' : '' %>>all</option>
+        <option value="7d" <%= filters.period === '7d' ? 'selected' : '' %>>7d</option>
+        <option value="30d" <%= filters.period === '30d' ? 'selected' : '' %>>30d</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Sort:</label>
+      <select name="sort">
+        <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>newest</option>
+        <option value="oldest" <%= filters.sort === 'oldest' ? 'selected' : '' %>>oldest</option>
+      </select>
+    </div>
+
+    <div>
+      <label>Limit:</label>
+      <select name="limit">
+        <option value="5" <%= Number(filters.limit) === 5 ? 'selected' : '' %>>5</option>
+        <option value="10" <%= Number(filters.limit) === 10 ? 'selected' : '' %>>10</option>
+        <option value="20" <%= Number(filters.limit) === 20 ? 'selected' : '' %>>20</option>
+        <option value="50" <%= Number(filters.limit) === 50 ? 'selected' : '' %>>50</option>
+      </select>
+    </div>
+
+    <input type="hidden" name="page" value="1">
+
+    <br>
+    <button type="submit">Apply</button>
+    <a href="/notes">Reset</a>
+  </form>
+
+  <hr>
+
+  <% if (notes.length === 0) { %>
+    <p>Нотаток не знайдено.</p>
+  <% } %>
+
+  <% notes.forEach(note => { %>
+    <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px;">
+      <h3><%= note.title %></h3>
+      <p><%= note.content %></p>
+      <small>Створено: <%= note.created_at %></small>
+      <br><br>
+
+      <a href="/notes/<%= note.id %>/edit">Редагувати</a>
+
+      <form action="/notes/<%= note.id %>/delete" method="POST" style="display:inline;">
+        <button type="submit">Видалити</button>
+      </form>
+    </div>
+  <% }) %>
+
+  <hr>
+
+  <p>
+    Page <%= filters.page %> of <%= pagination.totalPages %>
+  </p>
+
+  <div>
+    <% if (pagination.hasPrev) { %>
+      <a href="/notes?search=<%= encodeURIComponent(filters.search) %>&period=<%= filters.period %>&sort=<%= filters.sort %>&limit=<%= filters.limit %>&page=<%= pagination.prevPage %>">Prev</a>
+    <% } %>
+
+    <% if (pagination.hasNext) { %>
+      <a href="/notes?search=<%= encodeURIComponent(filters.search) %>&period=<%= filters.period %>&sort=<%= filters.sort %>&limit=<%= filters.limit %>&page=<%= pagination.nextPage %>">Next</a>
+    <% } %>
+  </div>
+
+  <p>Всього записів: <%= pagination.totalItems %></p>
+</body>
+</html>

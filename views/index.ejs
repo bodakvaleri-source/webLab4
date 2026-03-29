@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h1>Головна сторінка</h1>
+  <p>Вітаю, <%= username %>!</p>
+
+  <p><a href="/notes">Мої нотатки</a></p>
+
+  <form action="/auth/logout" method="POST">
+    <button type="submit">Вийти</button>
+  </form>
+</body>
+</html>
